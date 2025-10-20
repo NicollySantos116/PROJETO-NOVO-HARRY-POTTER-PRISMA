@@ -1,0 +1,23 @@
+{
+  "name": "projeto-novo-harry-potter-prisma",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "studio": "npx prisma studio"
+  },
+  "keywords": ["banco de dados","SQL","Back-end","Harry Potter"],
+  "author": "Nicolly Santos",
+  "license": "MIT",
+  "description": "Projeto com o intuito de aplicar banco de dados em back-end no mundo de Harry Potter",
+  "dependencies": {
+    "@prisma/client": "^6.17.1",
+    "express": "^5.1.0",
+    "install": "^0.13.0",
+    "nodemon": "^3.1.10",
+    "prisma": "^6.17.1"
+  }
+}
