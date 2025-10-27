@@ -1,18 +1,33 @@
-//Importar o prisma Client
+// Importar o Prisma Client
 import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
-// Criar exportando a variavel -> findAll(encontreTodos) que vai ser o SELECT * FROM bruxos;
-export const findAll = async () => {
-    // SELECT * FROM bruxos;
+export const encontreTodos = async () => {
     return await prisma.bruxo.findMany({
         orderBy: { nome: 'asc' }
     });
-}
-// Crio a variavel findById e já exporto
-export const findById = async (id) => {
-    // SELECT * FROM bruxos WHERE id = 1;
+};
+
+export const encontreUm = async (id) => {
     return await prisma.bruxo.findUnique({
         where: { id: Number(id) }
     });
-}
+};
+
+export const criar = async (dado) => {
+    return await prisma.bruxo.create({
+        data: {
+            nome: dado.nome,
+            casa: dado.casa,
+            patronomo: dado.patronomo,
+            varinha: dado.varinha,
+            anoMatricula: dado.anoMatricula
+        }
+    });
+};
+
+export const deletar = async (id) => {
+    return await prisma.bruxo.delete({
+        where: { id: Number(id) }
+    });
+};
